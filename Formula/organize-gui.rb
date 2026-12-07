@@ -1,8 +1,8 @@
 class OrganizeGui < Formula
   desc "Companion native macOS GUI for tfeldmann/organize (organize-tool v3)"
   homepage "https://github.com/dainslife/organize-gui"
-  url "https://github.com/dainslife/organize-gui/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "ae7338e3c9ef376116df9d13d19ae465735988d50893bbd88d5d7c272a264464"
+  url "https://github.com/dainslife/organize-gui/archive/refs/tags/v0.8.2.tar.gz"
+  sha256 "415d1b464a2e45b6d386bea5d4f11c7aeaec901b76eb904f7edbaaa3bf2946d3"
   license "MIT"
 
   depends_on "python@3.15"
