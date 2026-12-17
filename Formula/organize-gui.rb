@@ -3,8 +3,8 @@ class OrganizeGui < Formula
 
   desc "Companion native macOS GUI for tfeldmann/organize (organize-tool v3)"
   homepage "https://github.com/dainslife/organize-gui"
-  url "https://github.com/dainslife/organize-gui/archive/refs/tags/v0.9.2.tar.gz"
-  sha256 "b3a59ab7895eb207449a8929c836e3d8050ba0f1a826ec3e08382de62307b3f7"
+  url "https://github.com/dainslife/organize-gui/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "295ceeacde513fa4729f153c4f54b80bdc3ae377d1e1448669dea94ceabf19c1"
   license "MIT"
   head "https://github.com/dainslife/organize-gui.git", branch: "main"
 
@@ -37,7 +37,7 @@ class OrganizeGui < Formula
   end
 
   pypi_packages exclude_packages: ["cryptography", "pydantic", "pyobjc"],
-                extra_packages:   ["organize-tool", "pyobjc-core", "pyobjc-framework-cocoa"]
+                extra_packages:   ["organize-harness", "organize-tool", "pyobjc-core", "pyobjc-framework-cocoa"]
 
   resource "arrow" do
     url "https://files.pythonhosted.org/packages/b9/33/032cdc44182491aa708d06a68b62434140d8c50820a087fac7af37703357/arrow-1.4.0.tar.gz"
@@ -97,6 +97,11 @@ class OrganizeGui < Formula
   resource "natsort" do
     url "https://files.pythonhosted.org/packages/e2/a9/a0c57aee75f77794adaf35322f8b6404cbd0f89ad45c87197a937764b7d0/natsort-8.4.0.tar.gz"
     sha256 "45312c4a0e5507593da193dedd04abb1469253b601ecaf63445ad80f0a1ea581"
+  end
+
+  resource "organize-harness" do
+    url "https://files.pythonhosted.org/packages/92/7e/5aab9ce95813f13af0761905c946beb5532dd8ccc0b907e930c7c546dc46/organize_harness-1.0.0.tar.gz"
+    sha256 "3d985b8ddcd7261445e94d708ef125fc8987e01138456ec30be73d344352dc3f"
   end
 
   resource "organize-tool" do
@@ -233,8 +238,11 @@ class OrganizeGui < Formula
     # Only the GUI launcher may be exposed; a global organize CLI stays intact.
     refute_path_exists bin/"organize"
 
-    # The GUI entrypoint imports without opening a window.
-    system libexec/"bin/python", "-c", "import organize_gui.cli, organize_gui.gui, organize"
+    # The GUI entrypoint and external harness import without opening a window.
+    system libexec/"bin/python", "-c", "import organize_gui.cli, organize_gui.gui, organize_harness, organize"
+
+    # The installed standalone harness must match the app's pinned SHA-256 manifest.
+    system libexec/"bin/python", "-c", "from organize_gui.harness_runtime import verify_builtin_harness; verify_builtin_harness()"
 
     # organize-gui >= 0.9.0 ships the resolver; confirm it selects the engine
     # inside this formula's venv rather than an unrelated global install.
