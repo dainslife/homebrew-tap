@@ -37,7 +37,7 @@ class OrganizeGui < Formula
   end
 
   pypi_packages exclude_packages: ["cryptography", "pydantic", "pyobjc"],
-                extra_packages:   ["organize-harness", "organize-tool", "pyobjc-core", "pyobjc-framework-cocoa"]
+                extra_packages:   %w[organize-harness organize-tool pyobjc-core pyobjc-framework-cocoa]
 
   resource "arrow" do
     url "https://files.pythonhosted.org/packages/b9/33/032cdc44182491aa708d06a68b62434140d8c50820a087fac7af37703357/arrow-1.4.0.tar.gz"
@@ -242,7 +242,8 @@ class OrganizeGui < Formula
     system libexec/"bin/python", "-c", "import organize_gui.cli, organize_gui.gui, organize_harness, organize"
 
     # The installed standalone harness must match the app's pinned SHA-256 manifest.
-    system libexec/"bin/python", "-c", "from organize_gui.harness_runtime import verify_builtin_harness; verify_builtin_harness()"
+    verify_cmd = "from organize_gui.harness_runtime import verify_builtin_harness; verify_builtin_harness()"
+    system libexec/"bin/python", "-c", verify_cmd
 
     # organize-gui >= 0.9.0 ships the resolver; confirm it selects the engine
     # inside this formula's venv rather than an unrelated global install.
